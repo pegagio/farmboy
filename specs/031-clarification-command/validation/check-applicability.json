@@ -1,0 +1,38 @@
+{
+  "check_id": "clarification-command-tests",
+  "invocations": [
+    {
+      "invocation_id": "c10858a9789c44768a35940f3331ebce",
+      "sequence": 1,
+      "applicability": "not_applicable",
+      "definition_path": "specs/031-clarification-command/validation/check-definition.json",
+      "assessment": {
+        "actor": "pegagio-agent-farm-31",
+        "rationale": "The final check matches the current committed command, skill, tests and definition scope; the earlier test preceded the reviewed fixes.",
+        "evidence": [
+          "Two native invocations are indexed. Earlier inputs differ and their pass is not used for acceptance. The latest invocation ran the complete focused 15-test suite."
+        ]
+      }
+    },
+    {
+      "invocation_id": "2e39adb3c1b0402d99503368f5c300f4",
+      "sequence": 2,
+      "applicability": "applicable",
+      "definition_path": "specs/031-clarification-command/validation/check-definition.json",
+      "assessment": {
+        "actor": "pegagio-agent-farm-31",
+        "rationale": "The final check matches the current committed command, skill, tests and definition scope; the earlier test preceded the reviewed fixes.",
+        "evidence": [
+          "Two native invocations are indexed. Earlier inputs differ and their pass is not used for acceptance. The latest invocation ran the complete focused 15-test suite."
+        ]
+      }
+    }
+  ],
+  "assessment": {
+    "actor": "pegagio-agent-farm-31",
+    "rationale": "The final check matches the current committed command, skill, tests and definition scope; the earlier test preceded the reviewed fixes.",
+    "evidence": [
+      "Two native invocations are indexed. Earlier inputs differ and their pass is not used for acceptance. The latest invocation ran the complete focused 15-test suite."
+    ]
+  }
+}

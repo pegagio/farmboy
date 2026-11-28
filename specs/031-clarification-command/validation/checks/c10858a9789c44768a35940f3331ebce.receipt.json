@@ -1,0 +1,149 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "tests/fixtures/clarification-command/test_apply.py"
+  ],
+  "check_id": "clarification-command-tests",
+  "configuration_sha256": "832cffd01a4018ef4e170510457a0bcf9668f78d14812ca012e2797d883a845e",
+  "contract_version": 1,
+  "cwd": ".",
+  "definition": {
+    "path": "specs/031-clarification-command/validation/check-definition.json",
+    "sha256": "cfb98214729584c547a5826871786769e6c2ffec6e53d33f0f360da623560695"
+  },
+  "epoch": 5,
+  "evidence": [
+    {
+      "path": "specs/031-clarification-command/validation/checks/c10858a9789c44768a35940f3331ebce.report.json",
+      "sha256": "12328df1a3867759e9a01c59307b8499b99512c5a94c3313bb70708209d01ca3"
+    }
+  ],
+  "exit_code": 0,
+  "feature": "FARM-31",
+  "finish": {
+    "entries": [
+      {
+        "mode": "100644",
+        "path": ".agents/skills/speckit-clarify/SKILL.md",
+        "sha256": "3847d70b29d95d396c72bfee78adc00bb8fecc6122bf665f09549eba3e2ecaba",
+        "type": "file"
+      },
+      {
+        "mode": "040000",
+        "path": ".agents/skills/speckit-clarify/scripts",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "type": "directory"
+      },
+      {
+        "mode": "100644",
+        "path": ".agents/skills/speckit-clarify/scripts/apply-clarification.py",
+        "sha256": "b87f0479ee9b84c1b2cec0f51c5d67762583e736602e49d6c33d95bc1bb1f2e6",
+        "type": "file"
+      },
+      {
+        "mode": "100644",
+        "path": "specs/031-clarification-command/validation/check-definition.json",
+        "sha256": "cfb98214729584c547a5826871786769e6c2ffec6e53d33f0f360da623560695",
+        "type": "file"
+      },
+      {
+        "mode": "100644",
+        "path": "tests/fixtures/clarification-command/test_apply.py",
+        "sha256": "23ab30ad4dc8bd7077944c40407fb51ff9c897373282ec2a79db62bacb73d7c5",
+        "type": "file"
+      }
+    ],
+    "external": [],
+    "head": "79b5d6cfad6128f5f1d0454eef9a7733f6c97c83",
+    "scope": {
+      "exclude": [
+        "*/__pycache__",
+        "*/__pycache__/*"
+      ],
+      "external": [],
+      "paths": [
+        ".agents/skills/speckit-clarify",
+        "tests/fixtures/clarification-command",
+        "specs/031-clarification-command/validation/check-definition.json"
+      ],
+      "patterns": [
+        ".agents/skills/speckit-clarify/*",
+        "tests/fixtures/clarification-command/*",
+        "specs/031-clarification-command/validation/check-definition.json"
+      ]
+    },
+    "scope_sha256": "01b806c48779fa72566ab797db162bd8702ecb59825411eb055035aff9c94e8a",
+    "tree": "c633571e1bac4831ae107cc9b11bfc833db6bebd"
+  },
+  "invocation_id": "c10858a9789c44768a35940f3331ebce",
+  "outcome": "passed",
+  "report": {
+    "path": "specs/031-clarification-command/validation/checks/c10858a9789c44768a35940f3331ebce.report.json",
+    "sha256": "12328df1a3867759e9a01c59307b8499b99512c5a94c3313bb70708209d01ca3"
+  },
+  "run_id": "run/0d5e834e15bbfb59d3e47b75c6c39c23",
+  "scope_sha256": "01b806c48779fa72566ab797db162bd8702ecb59825411eb055035aff9c94e8a",
+  "sequence": 1,
+  "tested": {
+    "head": "79b5d6cfad6128f5f1d0454eef9a7733f6c97c83",
+    "manifest": {
+      "entries": [
+        {
+          "mode": "100644",
+          "path": ".agents/skills/speckit-clarify/SKILL.md",
+          "sha256": "3847d70b29d95d396c72bfee78adc00bb8fecc6122bf665f09549eba3e2ecaba",
+          "type": "file"
+        },
+        {
+          "mode": "040000",
+          "path": ".agents/skills/speckit-clarify/scripts",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "type": "directory"
+        },
+        {
+          "mode": "100644",
+          "path": ".agents/skills/speckit-clarify/scripts/apply-clarification.py",
+          "sha256": "b87f0479ee9b84c1b2cec0f51c5d67762583e736602e49d6c33d95bc1bb1f2e6",
+          "type": "file"
+        },
+        {
+          "mode": "100644",
+          "path": "specs/031-clarification-command/validation/check-definition.json",
+          "sha256": "cfb98214729584c547a5826871786769e6c2ffec6e53d33f0f360da623560695",
+          "type": "file"
+        },
+        {
+          "mode": "100644",
+          "path": "tests/fixtures/clarification-command/test_apply.py",
+          "sha256": "23ab30ad4dc8bd7077944c40407fb51ff9c897373282ec2a79db62bacb73d7c5",
+          "type": "file"
+        }
+      ],
+      "external": [],
+      "head": "79b5d6cfad6128f5f1d0454eef9a7733f6c97c83",
+      "scope": {
+        "exclude": [
+          "*/__pycache__",
+          "*/__pycache__/*"
+        ],
+        "external": [],
+        "paths": [
+          ".agents/skills/speckit-clarify",
+          "tests/fixtures/clarification-command",
+          "specs/031-clarification-command/validation/check-definition.json"
+        ],
+        "patterns": [
+          ".agents/skills/speckit-clarify/*",
+          "tests/fixtures/clarification-command/*",
+          "specs/031-clarification-command/validation/check-definition.json"
+        ]
+      },
+      "scope_sha256": "01b806c48779fa72566ab797db162bd8702ecb59825411eb055035aff9c94e8a",
+      "tree": "c633571e1bac4831ae107cc9b11bfc833db6bebd"
+    },
+    "manifest_sha256": "01b806c48779fa72566ab797db162bd8702ecb59825411eb055035aff9c94e8a",
+    "reproducible": true,
+    "tree": "c633571e1bac4831ae107cc9b11bfc833db6bebd"
+  }
+}

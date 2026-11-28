@@ -1,0 +1,34 @@
+{
+  "status": "applied",
+  "worker_event": "item_13",
+  "artifact_digests": [
+    {
+      "path": "spec.md",
+      "before_sha256": "671c5b8d053f1b1a5de4d127c6c3cc7b7f20ed99e7b7fc8ddfd6da068bd9da04",
+      "after_sha256": "8d7d741cad78f186f4719c4d704a18ec64dd67ee7e92aeebdbd68a711aad3ffb"
+    },
+    {
+      "path": "request.md",
+      "before_sha256": "90018da5e5136928e17b6666ffa00c9cc3aa50149912ddf2c3f6de2430deb27d",
+      "after_sha256": "9f14443f1bce7b7c00239f8c5220a6f2d415e0d883e79be1bc402836f6add85c"
+    },
+    {
+      "path": "checklists/requirements.md",
+      "before_sha256": "513a404682fa8ae1b7d5a637fe161ccb8a82a57b4e22cc35ae2f0d5bcf8cb18f",
+      "after_sha256": "8a26a8d33fcc6538c4247aadf22a394d33ecafe4655a7a2ab1716b8626c31e71"
+    }
+  ],
+  "input_head": "16c938d732361bfd292e630c3eed7d818d36c1b3",
+  "command_sha256": "586ef1314b1db6b38440231d7b7c317047e1f9e9238b66a55e047f961f934312",
+  "records": 2,
+  "diff_sha256": "99dde1f4a32a7ed20bfeb1d23e028612f59fa57836012668063031b1b08cf8e4",
+  "disposable_feature": "FBO-1",
+  "run_id": "run/77feff96b41cd393dea29d3589d93ccf",
+  "epoch": 3,
+  "handoff": "handoff/2484b6ceaecbe227e30cd0365f44edfb",
+  "candidate": "d49764eb4bbebf11ea17878d44aaab9667f6106d",
+  "outcome": "awaiting_spec_review",
+  "released": true,
+  "independent_fixture_review": "pass",
+  "input_source": "Genuine archived questions and answers from the 2026-11-27 Dot conversation, used verbatim; disposable provenance references the archive and date."
+}

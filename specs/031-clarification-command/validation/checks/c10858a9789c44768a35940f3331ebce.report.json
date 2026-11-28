@@ -1,0 +1,15 @@
+{
+  "check_id": "clarification-command-tests",
+  "contract_version": 1,
+  "diagnostics": "Raw command output is disposable; outcome and input evidence are retained without transcript content.",
+  "epoch": 5,
+  "exit_code": 0,
+  "feature": "FARM-31",
+  "input_stable": true,
+  "invocation_id": "c10858a9789c44768a35940f3331ebce",
+  "output_sha256": "6c9950c4fa0dee87bb3f2d1ca5093f585f34a01cd709d991bcf99a9933a0e719",
+  "output_truncated": false,
+  "required_output_matched": true,
+  "run_id": "run/0d5e834e15bbfb59d3e47b75c6c39c23",
+  "seconds": 8.271968542016111
+}

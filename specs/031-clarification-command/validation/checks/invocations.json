@@ -1,0 +1,192 @@
+{
+  "contract_version": 1,
+  "epoch": 5,
+  "events": [
+    {
+      "actor": "pegagio-agent-farm-31",
+      "capability": {
+        "paths": [
+          "owned-check",
+          "guarded-integration",
+          "supervised-observation"
+        ],
+        "release": "execution-evidence1:6ab9a5fc7b8429ef701f68831fb8eb2c5ab7208add00e814e702a129786ba96a"
+      },
+      "evidence": [],
+      "id": "farm31-command-check-20261128-capability",
+      "kind": "capability",
+      "operation_id": "farm31-command-check-20261128-capability",
+      "provenance": "Actual selected consumer execution observation; scope remains attributable"
+    },
+    {
+      "actor": "pegagio-agent-farm-31",
+      "check": {
+        "argv": [
+          "python3",
+          "-B",
+          "tests/fixtures/clarification-command/test_apply.py"
+        ],
+        "check_id": "clarification-command-tests",
+        "configuration_sha256": "832cffd01a4018ef4e170510457a0bcf9668f78d14812ca012e2797d883a845e",
+        "cwd": ".",
+        "definition": {
+          "path": "specs/031-clarification-command/validation/check-definition.json",
+          "sha256": "cfb98214729584c547a5826871786769e6c2ffec6e53d33f0f360da623560695"
+        },
+        "exit_code": null,
+        "finish_tested": null,
+        "invocation_id": "c10858a9789c44768a35940f3331ebce",
+        "outcome": "",
+        "receipt": null,
+        "report": null,
+        "scope_sha256": "01b806c48779fa72566ab797db162bd8702ecb59825411eb055035aff9c94e8a",
+        "sequence": 1,
+        "tested": {
+          "head": "79b5d6cfad6128f5f1d0454eef9a7733f6c97c83",
+          "manifest_sha256": "01b806c48779fa72566ab797db162bd8702ecb59825411eb055035aff9c94e8a",
+          "reproducible": true,
+          "tree": "c633571e1bac4831ae107cc9b11bfc833db6bebd"
+        }
+      },
+      "evidence": [],
+      "id": "farm31-command-check-20261128-start",
+      "kind": "check-start",
+      "operation_id": "farm31-command-check-20261128-start",
+      "provenance": "Actual selected consumer execution observation; scope remains attributable"
+    },
+    {
+      "actor": "pegagio-agent-farm-31",
+      "check": {
+        "argv": [
+          "python3",
+          "-B",
+          "tests/fixtures/clarification-command/test_apply.py"
+        ],
+        "check_id": "clarification-command-tests",
+        "configuration_sha256": "832cffd01a4018ef4e170510457a0bcf9668f78d14812ca012e2797d883a845e",
+        "cwd": ".",
+        "definition": {
+          "path": "specs/031-clarification-command/validation/check-definition.json",
+          "sha256": "cfb98214729584c547a5826871786769e6c2ffec6e53d33f0f360da623560695"
+        },
+        "exit_code": 0,
+        "finish_tested": {
+          "head": "79b5d6cfad6128f5f1d0454eef9a7733f6c97c83",
+          "manifest_sha256": "01b806c48779fa72566ab797db162bd8702ecb59825411eb055035aff9c94e8a",
+          "reproducible": true,
+          "tree": "c633571e1bac4831ae107cc9b11bfc833db6bebd"
+        },
+        "invocation_id": "c10858a9789c44768a35940f3331ebce",
+        "outcome": "passed",
+        "receipt": {
+          "path": "specs/031-clarification-command/validation/checks/c10858a9789c44768a35940f3331ebce.receipt.json",
+          "sha256": "b12e6cc7e005af0c289f2517d28d78bd4008f4b9ce8cffe63fba4528b06c2a86"
+        },
+        "report": {
+          "path": "specs/031-clarification-command/validation/checks/c10858a9789c44768a35940f3331ebce.report.json",
+          "sha256": "12328df1a3867759e9a01c59307b8499b99512c5a94c3313bb70708209d01ca3"
+        },
+        "scope_sha256": "01b806c48779fa72566ab797db162bd8702ecb59825411eb055035aff9c94e8a",
+        "sequence": 1,
+        "tested": {
+          "head": "79b5d6cfad6128f5f1d0454eef9a7733f6c97c83",
+          "manifest_sha256": "01b806c48779fa72566ab797db162bd8702ecb59825411eb055035aff9c94e8a",
+          "reproducible": true,
+          "tree": "c633571e1bac4831ae107cc9b11bfc833db6bebd"
+        }
+      },
+      "evidence": [],
+      "id": "farm31-command-check-20261128-outcome",
+      "kind": "check-outcome",
+      "operation_id": "farm31-command-check-20261128-outcome",
+      "provenance": "Actual selected consumer execution observation; scope remains attributable"
+    },
+    {
+      "actor": "pegagio-agent-farm-31",
+      "check": {
+        "argv": [
+          "python3",
+          "-B",
+          "tests/fixtures/clarification-command/test_apply.py"
+        ],
+        "check_id": "clarification-command-tests",
+        "configuration_sha256": "832cffd01a4018ef4e170510457a0bcf9668f78d14812ca012e2797d883a845e",
+        "cwd": ".",
+        "definition": {
+          "path": "specs/031-clarification-command/validation/check-definition.json",
+          "sha256": "b090ae15623734ee8f4494e2b70b12d3b77bda80c4eb40f1ee97bba71a6e1952"
+        },
+        "exit_code": null,
+        "finish_tested": null,
+        "invocation_id": "2e39adb3c1b0402d99503368f5c300f4",
+        "outcome": "",
+        "receipt": null,
+        "report": null,
+        "scope_sha256": "6710a34442009562f0b52825fa982941fcd19c9868410361cab7608ff008373d",
+        "sequence": 2,
+        "tested": {
+          "head": "2301620d9f6d659a762adccc3e0fb9ac5dd85f4a",
+          "manifest_sha256": "6710a34442009562f0b52825fa982941fcd19c9868410361cab7608ff008373d",
+          "reproducible": true,
+          "tree": "49ad62aed954eebee212f006c8ecc97bc3105c42"
+        }
+      },
+      "evidence": [],
+      "id": "farm31-final-command-check-20261128-start",
+      "kind": "check-start",
+      "operation_id": "farm31-final-command-check-20261128-start",
+      "provenance": "Actual selected consumer execution observation; scope remains attributable"
+    },
+    {
+      "actor": "pegagio-agent-farm-31",
+      "check": {
+        "argv": [
+          "python3",
+          "-B",
+          "tests/fixtures/clarification-command/test_apply.py"
+        ],
+        "check_id": "clarification-command-tests",
+        "configuration_sha256": "832cffd01a4018ef4e170510457a0bcf9668f78d14812ca012e2797d883a845e",
+        "cwd": ".",
+        "definition": {
+          "path": "specs/031-clarification-command/validation/check-definition.json",
+          "sha256": "b090ae15623734ee8f4494e2b70b12d3b77bda80c4eb40f1ee97bba71a6e1952"
+        },
+        "exit_code": 0,
+        "finish_tested": {
+          "head": "2301620d9f6d659a762adccc3e0fb9ac5dd85f4a",
+          "manifest_sha256": "6710a34442009562f0b52825fa982941fcd19c9868410361cab7608ff008373d",
+          "reproducible": true,
+          "tree": "49ad62aed954eebee212f006c8ecc97bc3105c42"
+        },
+        "invocation_id": "2e39adb3c1b0402d99503368f5c300f4",
+        "outcome": "passed",
+        "receipt": {
+          "path": "specs/031-clarification-command/validation/checks/2e39adb3c1b0402d99503368f5c300f4.receipt.json",
+          "sha256": "ddb9e7e3373384c3650c1220f6d353d473e335f70810e672204d449efe4d68f7"
+        },
+        "report": {
+          "path": "specs/031-clarification-command/validation/checks/2e39adb3c1b0402d99503368f5c300f4.report.json",
+          "sha256": "4e7b7dbfd81e13e876d3923ef2092b2c327e9f18513654fcefaca2c978c95b1a"
+        },
+        "scope_sha256": "6710a34442009562f0b52825fa982941fcd19c9868410361cab7608ff008373d",
+        "sequence": 2,
+        "tested": {
+          "head": "2301620d9f6d659a762adccc3e0fb9ac5dd85f4a",
+          "manifest_sha256": "6710a34442009562f0b52825fa982941fcd19c9868410361cab7608ff008373d",
+          "reproducible": true,
+          "tree": "49ad62aed954eebee212f006c8ecc97bc3105c42"
+        }
+      },
+      "evidence": [],
+      "id": "farm31-final-command-check-20261128-outcome",
+      "kind": "check-outcome",
+      "operation_id": "farm31-final-command-check-20261128-outcome",
+      "provenance": "Actual selected consumer execution observation; scope remains attributable"
+    }
+  ],
+  "evidence_sha256": "cae1bfea22060086898c7d12d7776e68809749f85df73b68918d8daa3192732a",
+  "feature": "FARM-31",
+  "input_sha256": "e496b030e98dc3db284cf4d4699fd606baf6d99b00e0d165f15ac2647bb8c383",
+  "run_id": "run/0d5e834e15bbfb59d3e47b75c6c39c23"
+}
