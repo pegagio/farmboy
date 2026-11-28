@@ -35,3 +35,14 @@ Independent disposable-project observations demonstrate the revised ambiguous an
 After ordinary clarification changes a draft, separately use `$speckit-flow-roadmap-brief` with its exact feature target to refresh any stale fit evidence before relying on it for current human review. Core clarify can disclose that manual next step; no additional hook or clarification skill is required.
 
 See [actual evidence and limits](../specs/001-prepare-specification/validation/acceptance.md) for runtime versions, source hashes and final checks. This first workflow does not establish acceptance of the later planning/delivery workflows or the full three-segment Farmboy lifecycle.
+
+### Applying answers already supplied through Diagram
+
+For an admitted supplied-answer clarification, the project-local skill invokes the maintained command from the selected workspace. The worker writes the requested prose and checkbox choices into a versioned JSON file, along with the original answers and provenance. The command verifies the complete set, then applies it and returns a unified diff.
+
+```sh
+python3 .agents/skills/speckit-clarify/scripts/apply-clarification.py apply --feature-dir specs/001-example --input /path/to/change-set.json
+python3 .agents/skills/speckit-clarify/scripts/apply-clarification.py recover --feature-dir specs/001-example
+```
+
+The [clarification skill](../.agents/skills/speckit-clarify/SKILL.md) documents the JSON fields and the 64 KiB and 32-operation limits. Exit 1 rejects an invalid input. Exit 2 requires inspection before retrying. Recovery can roll back an interrupted application when it can verify the recorded file states. It preserves and reports unexpected intervening work. The worker still checks the meaning of the diff, and the existing independent review and Diagram handoff follow the application.

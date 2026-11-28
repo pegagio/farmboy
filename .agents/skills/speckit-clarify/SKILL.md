@@ -178,6 +178,43 @@ Execution steps:
     - Never reveal future queued questions in advance.
     - If no valid questions exist at start, immediately report no critical ambiguities.
 
+### Diagram supplied-answer application
+
+When the current admitted native `clarify/clarification` invocation explicitly supplies the saved human answers, skip the question exchange and the direct editing in steps 6, 8 and 9. Use the supplied question, answer and provenance verbatim. Use the existing read-only coverage and semantic checks, and retain the original handoff rules and post-execution hooks. Ordinary interactive and standalone sessions continue through the existing steps.
+
+For the supplied-answer invocation, author one versioned JSON change set as data using the file-writing tool. Determine the exact required spec replacements or insertions and evaluate the checklist against the proposed wording before invoking the command. Include one `records` entry per supplied answer being applied. Do not generate an editing script or edit the three artifacts directly on this route. Read HEAD and SHA-256 for the exact selected artifacts. Use this input shape:
+
+```json
+{
+  "version": 1,
+  "expected_head": "<full Git HEAD>",
+  "artifacts": {
+    "spec.md": "<sha256>",
+    "request.md": "<sha256>",
+    "checklists/requirements.md": "<sha256 or JSON null when absent>"
+  },
+  "spec_edits": [{"kind": "replace", "expected": "<exact original span>", "text": "<replacement>"}],
+  "records": [{"question": "<supplied question>", "answer": "<supplied answer>", "provenance": "<supplied provenance>"}],
+  "checklist_edits": [{"item": "<exact item text after marker>", "expected": false, "checked": true}]
+}
+```
+
+Use `insert_after` instead of `replace` for literal insertion after a unique exact anchor. Leave unchanged operation groups as empty arrays. Use a private temporary JSON file and preserve all quoted text as data. The input limit is 64 KiB UTF-8 and 32 operations total. From the selected workspace root, run:
+
+```sh
+python3 .agents/skills/speckit-clarify/scripts/apply-clarification.py apply --feature-dir specs/<feature> --input /path/to/change-set.json
+```
+
+Check the JSON result. Exit 0 with `status: applied` provides `changed` and a unified `diff`. Review the actual three artifacts and compare the diff with the supplied answers, then continue with the semantic validation and ordinary independent review and native handoff. Compute checklist before/after reporting read-only. Exit 1 reports `rejected` before publication. Exit 2 reports `recovery_required`. In that case inspect the reported conflict, preserve intervening work, and if safe under current authority run:
+
+```sh
+python3 .agents/skills/speckit-clarify/scripts/apply-clarification.py recover --feature-dir specs/<feature>
+```
+
+Recovery returns `rolled_back` and the restored paths, or `no_transaction`; neither is a successful application. Any unresolved conflict blocks handoff. Check current native authority and artifact state before another application.
+
+### Ordinary interactive integration
+
 6. Integration after EACH accepted answer (incremental update approach):
     - Maintain in-memory representation of the spec (loaded once at start) plus the raw file contents.
     - For the first integrated answer in this session:

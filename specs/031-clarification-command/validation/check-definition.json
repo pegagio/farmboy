@@ -1,0 +1,14 @@
+{
+  "contract_version": 1,
+  "check_id": "clarification-command-tests",
+  "argv": ["python3", "-B", "tests/fixtures/clarification-command/test_apply.py"],
+  "cwd": ".",
+  "inputs": {
+    "paths": [".agents/skills/speckit-clarify", "tests/fixtures/clarification-command", "specs/031-clarification-command/validation/check-definition.json"],
+    "patterns": [".agents/skills/speckit-clarify/*", "tests/fixtures/clarification-command/*", "specs/031-clarification-command/validation/check-definition.json"],
+    "exclude": ["*/__pycache__", "*/__pycache__/*"],
+    "external": []
+  },
+  "environment": ["PATH", "PYTHONPATH", "GIT_CONFIG_COUNT", "GIT_CONFIG_GLOBAL", "GIT_CONFIG_SYSTEM", "GIT_CONFIG_NOSYSTEM"],
+  "required_output": ["Ran 12 tests", "OK"]
+}
