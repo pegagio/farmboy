@@ -46,3 +46,5 @@ python3 .agents/skills/speckit-clarify/scripts/apply-clarification.py recover --
 ```
 
 The [clarification skill](../.agents/skills/speckit-clarify/SKILL.md) documents the JSON fields and the 64 KiB and 32-operation limits. Exit 1 rejects an invalid input. Exit 2 requires inspection before retrying. Recovery can roll back an interrupted application when it can verify the recorded file states. It preserves and reports unexpected intervening work. The worker still checks the meaning of the diff, and the existing independent review and Diagram handoff follow the application.
+
+The command lock serializes its own writers. Freshness is checked again immediately before each replacement. Other tools do not participate in that lock, so avoid concurrent edits to the selected artifacts during apply or recovery.

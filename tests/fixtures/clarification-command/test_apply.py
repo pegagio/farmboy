@@ -168,6 +168,38 @@ class ClarificationTest(unittest.TestCase):
         self.assertEqual(json.loads(recovered.stdout), {'status': 'rolled_back', 'restored': ['spec.md']})
         self.assertEqual(cli.inspect(self.paths), self.original)
 
+    def test_intervening_change_after_staging_prevents_publication(self):
+        real_sync = cli.os.fsync
+
+        def drift(fd):
+            real_sync(fd)
+            if list(self.feature.glob('.farmboy-clarify-*-spec.md')):
+                self.write('spec.md', b'external spec edit\n')
+
+        with patch.object(cli.os, 'fsync', side_effect=drift):
+            with self.assertRaisesRegex(cli.Invalid, 'artifact state changed'):
+                cli.apply(self.paths, self.journal, self.relative, self.request)
+        self.assertEqual(self.paths['spec.md'].read_bytes(), b'external spec edit\n')
+        self.assertEqual(cli.inspect(self.paths)['request.md'], self.original['request.md'])
+        self.assertEqual(cli.inspect(self.paths)['checklists/requirements.md'], self.original['checklists/requirements.md'])
+        self.assertEqual(self.command('recover').returncode, 2)
+
+    def test_literal_unicode_separator_does_not_become_a_line(self):
+        line = 'note\u2028- [ ] item\n'
+        self.assertEqual(cli.physical_lines(line), [line])
+        with self.assertRaisesRegex(cli.Invalid, 'missing'):
+            cli.edit_checklist(line, [dict(item='item', expected=False, checked=True)])
+        self.request['spec_edits'][0]['text'] = 'Head\u2028ers are required.'
+        self.assertNotIn('No newline at end of file', json.loads(self.command().stdout)['diff'])
+
+    def test_deeply_nested_input_gets_a_structured_rejection(self):
+        self.request_path.write_text('[' * 2000 + '0' + ']' * 2000)
+        result = subprocess.run(['python3', str(SCRIPT), 'apply', '--feature-dir', self.relative,
+                                 '--input', str(self.request_path)], check=False, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertEqual(json.loads(result.stdout)['status'], 'rejected')
+        self.assertEqual(cli.inspect(self.paths), self.original)
+
     def test_interrupted_staging_is_removed_by_recovery(self):
         self.interrupt(KeyboardInterrupt())
         journal = json.loads(self.journal.read_bytes())

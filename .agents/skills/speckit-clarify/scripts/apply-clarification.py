@@ -179,11 +179,16 @@ def edit_history(text, records):
     return text + gap + '## Clarification application' + newline * 2 + ''.join(sections)
 
 
+def physical_lines(text):
+    parts = text.split('\n')
+    return [part + '\n' for part in parts[:-1]] + ([parts[-1]] if parts[-1] else [])
+
+
 def edit_checklist(text, edits):
     if not edits:
         return text
     require(text is not None, 'checklist is absent')
-    lines = text.splitlines(keepends=True)
+    lines = physical_lines(text)
     matches = {}
     fence = None
     for index, line in enumerate(lines):
@@ -239,7 +244,7 @@ def sync_directory(path):
         os.close(fd)
 
 
-def replace_file(path, data, mode, staged=None):
+def replace_file(path, data, mode, staged=None, before_replace=None):
     require(path.resolve() == path, f'unsafe replacement path: {path.name}')
     if staged is None:
         fd, temp = tempfile.mkstemp(prefix='.farmboy-clarify-', dir=path.parent)
@@ -252,6 +257,8 @@ def replace_file(path, data, mode, staged=None):
             output.write(data)
             output.flush()
             os.fsync(output.fileno())
+        if before_replace is not None:
+            before_replace()
         os.replace(temp, path)
         sync_directory(path.parent)
     finally:
@@ -294,6 +301,11 @@ def expected_state(paths, states):
     require(inspect(paths) == states, 'artifact state changed during application')
 
 
+def verify_publication(paths, states, head):
+    require(git('rev-parse', 'HEAD') == head, 'Git revision changed during publication')
+    expected_state(paths, states)
+
+
 def staging_path(path, nonce):
     return path.with_name(f'.farmboy-clarify-{nonce}-{path.name}')
 
@@ -302,7 +314,7 @@ def finish(journal):
     journal.unlink()
     try:
         sync_directory(journal.parent)
-    except OSError as error:
+    except (OSError, KeyboardInterrupt) as error:
         raise PublicationUncertain('could not confirm durable transaction completion; inspect artifacts before retrying') from error
 
 
@@ -314,8 +326,8 @@ def apply(paths, journal, feature_dir, request):
     diff = []
     for name in changed:
         diff.extend(difflib.unified_diff(
-            originals[name][0].decode().splitlines(keepends=True),
-            candidates[name][0].decode().splitlines(keepends=True),
+            physical_lines(originals[name][0].decode()),
+            physical_lines(candidates[name][0].decode()),
             fromfile=f'a/{feature_dir}/{name}', tofile=f'b/{feature_dir}/{name}',
         ))
     expected_state(paths, originals)
@@ -325,12 +337,10 @@ def apply(paths, journal, feature_dir, request):
     replace_file(journal, json.dumps(transaction).encode(), 0o600)
     published = dict(originals)
     for name in changed:
-        expected_state(paths, published)
-        require(git('rev-parse', 'HEAD') == transaction['head'], 'Git revision changed during publication')
-        replace_file(paths[name], *candidates[name], staging_path(paths[name], transaction['nonce']))
+        replace_file(paths[name], *candidates[name], staging_path(paths[name], transaction['nonce']),
+                     lambda: verify_publication(paths, published, transaction['head']))
         published[name] = candidates[name]
-    expected_state(paths, candidates)
-    require(git('rev-parse', 'HEAD') == transaction['head'], 'Git revision changed during publication')
+    verify_publication(paths, candidates, transaction['head'])
     finish(journal)
     return dict(status='applied', changed=changed, diff=''.join(
         line if line.endswith('\n') else line + '\n\\ No newline at end of file\n'
@@ -365,12 +375,11 @@ def recover(paths, journal, feature_dir):
     restored = []
     for name in ARTIFACTS:
         if observed[name] != original[name]:
-            expected_state(paths, observed)
-            require(git('rev-parse', 'HEAD') == transaction['head'], 'Git revision changed during recovery')
-            replace_file(paths[name], *original[name], staged[name])
+            replace_file(paths[name], *original[name], staged[name],
+                         lambda: verify_publication(paths, observed, transaction['head']))
             observed[name] = original[name]
             restored.append(name)
-    expected_state(paths, original)
+    verify_publication(paths, original, transaction['head'])
     finish(journal)
     return dict(status='rolled_back', restored=restored)
 
@@ -392,7 +401,7 @@ def main():
             paths = paths_for(feature)
             output = (apply(paths, journal, args.feature_dir, request_from(args.input))
                       if args.mode == 'apply' else recover(paths, journal, args.feature_dir))
-    except (OSError, ValueError, TypeError, KeyError, IndexError, KeyboardInterrupt) as error:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, RecursionError, KeyboardInterrupt) as error:
         uncertain = isinstance(error, PublicationUncertain) or (journal and os.path.lexists(journal))
         status = 'recovery_required' if uncertain else 'rejected'
         print(json.dumps(dict(status=status, error=str(error) or 'interrupted')))

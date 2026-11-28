@@ -10,5 +10,5 @@
     "external": []
   },
   "environment": ["PATH", "PYTHONPATH", "GIT_CONFIG_COUNT", "GIT_CONFIG_GLOBAL", "GIT_CONFIG_SYSTEM", "GIT_CONFIG_NOSYSTEM"],
-  "required_output": ["Ran 12 tests", "OK"]
+  "required_output": ["Ran 15 tests", "OK"]
 }
