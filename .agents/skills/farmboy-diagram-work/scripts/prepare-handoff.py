@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Prepare one existing ordinary terminal; never acquire, decide, retry or finalize."""
 import argparse
+import sys
+sys.dont_write_bytecode = True
 import copy
 import importlib.util
 import json
@@ -78,7 +80,7 @@ def prepare(args):
     if prior.get('outcome') != 'absent':
         return None, None
     version = native(args, ['database', 'version'])
-    require(version.get('contract_version') == 2 and version.get('database_version') == 32
+    require(version.get('contract_version') == 2 and version.get('database_version') == 33
             and version.get('supported') is True, 'unsupported_database')
     v = native(args, ['feature', 'show', '--feature', args.feature])
     require(v.get('contract_version') == 9 and v.get('feature') == args.feature, 'invalid_feature_response')
@@ -119,6 +121,10 @@ def prepare(args):
     stage, purpose = n.get('segment'), n.get('purpose')
     selected = roles.stage_roles(stage, purpose, body.get('outcome'))
     allowed = {'outcome', 'classification', 'questions', 'assessment', *selected}
+    planning_approval = (stage == 'plan' and purpose == 'planning-handoff'
+                         and body.get('outcome') == 'awaiting_plan_review'
+                         and bool(original.get('plan_approval_id')))
+    if planning_approval: allowed.add('plan_approval_applicability')
     if stage == 'review-plan': allowed.add('review')
     if stage == 'deliver' and body.get('outcome') == 'review_required': allowed.add('review_needed')
     require(set(body) == allowed, 'stage_output_fields_mismatch')
@@ -130,7 +136,26 @@ def prepare(args):
     for key in ['checks_complete','closeout_clear','resources_assessed']:
         if key in a: require(type(a[key]) is bool, 'invalid_assessment')
     a = copy.deepcopy(a)
+    plan_applicability = None
+    if planning_approval:
+        choice = body['plan_approval_applicability']
+        fields = {'decision', 'approval_id', 'historical_plan_commit', 'candidate_commit',
+                  'rationale', 'evidence'}
+        require(isinstance(choice, dict) and set(choice) == fields,
+                'invalid_plan_approval_applicability')
+        old_plan = original.get('references', {}).get('plan_candidate')
+        require(isinstance(old_plan, dict) and choice['decision'] in ['retained', 'superseded']
+                and choice['approval_id'] == original['plan_approval_id']
+                and choice['historical_plan_commit'] == old_plan.get('commit')
+                and choice['candidate_commit'] == head
+                and isinstance(choice['rationale'], str) and choice['rationale'].strip()
+                and text_list(choice['evidence'], True), 'invalid_plan_approval_applicability')
+        plan_applicability = choice['decision']
+        a['evidence'] += ['Plan approval ' + plan_applicability + ': ' + choice['rationale'],
+                          *choice['evidence']]
     for key in ['spec_approval_id','plan_approval_id','result_review_id']:
+        if key == 'plan_approval_id' and plan_applicability == 'superseded':
+            continue
         if original.get(key): a[{'spec_approval_id':'approval_id'}.get(key,key)] = original[key]
     r = dict(contract_version=9, expected_revision=args.revision, expected_queue_revision=v.get('queue_revision'),
              dependencies=v.get('dependencies'), run_id=args.run, epoch=args.epoch, owner=args.owner,
@@ -150,9 +175,31 @@ def prepare(args):
         require(isinstance(refs.get('accepted_spec'),dict) and isinstance(refs.get('plan_candidate'),dict), 'missing_original_roles')
         r.update(checkpoint=refs['accepted_spec'], plan_candidate=refs['plan_candidate'])
     for key in selected:
-        if key == 'delivery_result':
+        if key == 'completed_feedback':
+            require(v.get('feedback_contract') == 1, 'unsupported_feedback_capability')
+            d = copy.deepcopy(body[key])
+            source = (original.get('revision_origin', {}).get('target_checkpoint')
+                      or refs.get('completed_feedback', {}).get('candidate')
+                      or refs.get('delivery_result', {}).get('checkpoint')
+                      or refs.get('plan_candidate') or original['checkpoint'])
+            require(isinstance(d, dict) and set(d) == {'contract_version','source_handoff','source','candidate','required_checks','human_input'}
+                    and type(d['contract_version']) is int and d['contract_version'] == 1
+                    and d['source_handoff'] == n['input_handoff'] and d['source'] == source
+                    and text_list(d['human_input'], True), 'invalid_completed_feedback')
+            d['candidate'] = output(args, d['candidate'], head)
+            require(isinstance(d['required_checks'], list) and d['required_checks'], 'missing_pre_boundary_checks')
+            names = set()
+            for check in d['required_checks']:
+                require(isinstance(check, dict) and set(check) == {'name','reported_outcome','artifact'}
+                        and isinstance(check['name'], str) and check['name'].strip() and check['name'] not in names
+                        and check['reported_outcome'] == 'passed' and check['artifact'] in d['candidate']['artifacts'], 'incomplete_pre_boundary_check')
+                names.add(check['name'])
+            require(all(a.get(k) is True for k in ['checks_complete','closeout_clear','resources_assessed']), 'incomplete_feedback_assessment')
+            require(body['classification'] == 'routine' and not body['questions'], 'invalid_feedback_disposition')
+            r[key] = d
+        elif key == 'delivery_result':
             d = body[key]
-            require(isinstance(d,dict) and set(d)=={'checkpoint','required_checks','convergence','closeout'}, 'invalid_delivery_output')
+            require(isinstance(d,dict) and set(d)=={'checkpoint','required_checks','convergence','closeout','execution_verification'}, 'invalid_delivery_output')
             d = copy.deepcopy(d);d['checkpoint']=output(args,d['checkpoint'],head)
             artifacts=d['checkpoint']['artifacts'];require(d['convergence'] in artifacts and d['closeout'] in artifacts,'missing_delivery_member')
             require(isinstance(d['required_checks'],list) and d['required_checks'], 'missing_required_checks')
@@ -163,6 +210,15 @@ def prepare(args):
                         and check['reported_outcome']=='passed' and check['artifact'] in artifacts,'invalid_required_check')
                 names.add(check['name'])
             require(all(a.get(k) is True for k in ['checks_complete','closeout_clear','resources_assessed']), 'incomplete_delivery_assessment')
+            import execution_evidence as ee
+            class CandidateReader:
+                root=Path(args.workspace)
+                def blob(self,commit,path):return blob(args,commit,path)
+                def working(self,path):return working(args,path)
+                def git(self,*command):return git(args,*command)
+                def native(self,*command):return native(args,list(command))
+            try:d['execution_verification']=ee.verify_checks(CandidateReader(),n,d['checkpoint'],d['required_checks'],d['execution_verification'])
+            except ee.EvidenceError as error:raise Failure(str(error)) from None
             r[key]=d
         else:
             r[key]=output(args,body[key],head)
@@ -172,8 +228,12 @@ def prepare(args):
         if historical:
             pair=historical['id']+'@'+historical['checkpoint']['commit']+'..'+r['checkpoint']['commit']
             inspection=dict(pair=pair if pair in args.inspected_role_pair else None,applicability=args.approval_applicability,evidence=args.role_evidence,conditions=args.role_condition)
+            material_return = ((stage, purpose) in [('specify', 'flowback'), ('clarify', 'clarification')]
+                                   and body['classification'] == 'material'
+                                   and body['outcome'] in ['awaiting_spec_review', 'needs_clarification'])
             evidence=roles.verify_roles(historical['checkpoint'],r['checkpoint'],r.get('plan_candidate'),
-                                       lambda c,p:blob(args,c,p),lambda p:working(args,p),inspection,historical['id'])
+                                       lambda c,p:blob(args,c,p),lambda p:working(args,p),inspection,historical['id'],
+                                       material_review_return=material_return)
             a['evidence'] += evidence
             if evidence:a['conditions'] += args.role_condition
     if stage == 'review-plan':
@@ -195,7 +255,8 @@ def prepare(args):
         # Frozen semantics are verified at their historical commits; any working evolution
         # must be explicitly covered by verified current output and inspected under its
         # own approval pair. Completed task markers are not silently copied into the old plan.
-        current = r.get('review_evidence') or r['delivery_result']['checkpoint']
+        current = (r['completed_feedback']['candidate'] if 'completed_feedback' in r
+                   else r.get('review_evidence') or r['delivery_result']['checkpoint'])
         for key, approval_key in [('accepted_spec','spec_approval_id'),('plan_candidate','plan_approval_id')]:
             old = refs[key]
             pair=original.get(approval_key,'')+'@'+old['commit']+'..'+current['commit']
@@ -204,14 +265,20 @@ def prepare(args):
             evidence=roles.verify_roles(old,current,None,lambda c,p:blob(args,c,p),lambda p:working(args,p),inspection,original.get(approval_key,''))
             a['evidence'] += evidence
             if evidence:a['conditions'] += args.role_condition
-        # Earlier specification approval may precede the exact admitted accepted input.
-        # Validate that relation separately; its current accepted bytes were just checked.
-        if historical:
-            pair=historical['id']+'@'+historical['checkpoint']['commit']+'..'+refs['accepted_spec']['commit']
+        # A and B are immutable historical roles. Current C coverage remains an
+        # independent complete A->C check, so A-only paths cannot disappear in B.
+        require(isinstance(historical,dict) and historical.get('id') == original.get('spec_approval_id'),
+                'missing_original_spec_approval')
+        for target, immutable in [(refs['accepted_spec'], True), (current, False)]:
+            pair=historical['id']+'@'+historical['checkpoint']['commit']+'..'+target['commit']
             inspection=dict(pair=pair if pair in args.inspected_role_pair else None,
                             applicability=args.approval_applicability,evidence=args.role_evidence,conditions=args.role_condition)
-            evidence=roles.verify_roles(historical['checkpoint'],refs['accepted_spec'],None,
-                                       lambda c,p:blob(args,c,p),lambda p:working(args,p),inspection,historical['id'])
+            if immutable:
+                evidence=roles.verify_historical_pair(historical['checkpoint'],target,
+                                                     lambda c,p:blob(args,c,p),inspection,historical['id'])
+            else:
+                evidence=roles.verify_roles(historical['checkpoint'],target,None,
+                                            lambda c,p:blob(args,c,p),lambda p:working(args,p),inspection,historical['id'])
             a['evidence'] += evidence
             if evidence:a['conditions'] += args.role_condition
     if stage=='plan':
@@ -263,7 +330,11 @@ def completion(value, args, request, reason):
             and handoff.get('outcome')==request['outcome']
             and value.get('current_run') is None and value.get('current_claim') is None, reason)
     require(handoff.get('accepted_spec')==request['checkpoint'], reason)
-    for key in ['plan_candidate','review_evidence','delivery_result']:
+    if request.get('classification') == 'material' and request['outcome'] in ['awaiting_spec_review', 'needs_clarification']:
+        require(not context.get('applicable_approval') and not context.get('plan_approval_id')
+                and not handoff.get('approval_id'), reason)
+        require(context.get('spec_state') == ('Awaiting spec review' if request['outcome'] == 'awaiting_spec_review' else 'Needs clarification'), reason)
+    for key in ['plan_candidate','review_evidence','delivery_result','completed_feedback']:
         if key in request:
             require(handoff.get(key)==request[key], reason)
     if 'review' in request:

@@ -46,7 +46,7 @@ def verify_checkpoint(cp, read_blob, read_working=None):
     return observed
 
 
-def verify_roles(historical, current, proposal, read_blob, read_working, inspection=None, approval_id=''):
+def verify_roles(historical, current, proposal, read_blob, read_working, inspection=None, approval_id='', *, material_review_return=False):
     def verify_named(name, cp, working=None):
         try:
             return verify_checkpoint(cp, read_blob, working)
@@ -65,12 +65,37 @@ def verify_roles(historical, current, proposal, read_blob, read_working, inspect
         if actual != blob:
             check(p in accepted and accepted[p] == actual, 'uncovered_historical_working_mismatch')
             differences.append((p, blob, actual))
+    return inspection_evidence(historical, current, differences, inspection, approval_id,
+                               material_review_return=material_review_return)
+
+
+def verify_historical_pair(historical, accepted, read_blob, inspection=None, approval_id=''):
+    """Verify immutable declared overlap, never substitute present working bytes.
+
+    This is not a working-coverage check. Delivery must separately verify every
+    historical approval member against actual current output, including A-only paths.
+    """
+    observed = []
+    for name, checkpoint in [('historical', historical), ('accepted', accepted)]:
+        try:
+            observed.append(verify_checkpoint(checkpoint, read_blob))
+        except RoleError as e:
+            raise RoleError(name + ':' + str(e)) from None
+    old, admitted = observed
+    differences = [(p, before, admitted[p]) for p, before in old.items()
+                   if p in admitted and before != admitted[p]]
+    return inspection_evidence(historical, accepted, differences, inspection, approval_id)
+
+
+def inspection_evidence(historical, current, differences, inspection, approval_id, *, material_review_return=False):
+    """Bind the same existing inspection evidence to each actually changed pair."""
     if not differences:
         return []
     pair = approval_id + '@' + historical['commit'] + '..' + current['commit']
     check(isinstance(inspection, dict) and inspection.get('pair') == pair,
           'role_inspection_required')
-    check(inspection.get('applicability') == 'unchanged', 'affected_approval_review_required')
+    check(inspection.get('applicability') == ('material' if material_review_return else 'unchanged'),
+          'affected_approval_review_required')
     for key in ['evidence', 'conditions']:
         check(isinstance(inspection.get(key), list) and inspection[key]
               and all(isinstance(x, str) and x.strip() for x in inspection[key]), 'role_inspection_required')
@@ -81,6 +106,8 @@ def verify_roles(historical, current, proposal, read_blob, read_working, inspect
         evidence.append(f'Consumer role inspection {pair}; path {path}; '
                         f'historical SHA256 {hashlib.sha256(before).hexdigest()}; '
                         f'current SHA256 {hashlib.sha256(after).hexdigest()}; diff SHA256 {digest}')
+    if material_review_return:
+        evidence.append('Material specification output returns for human review; historical approval is not applicable to changed meaning.')
     return evidence + inspection['evidence']
 
 
@@ -95,6 +122,7 @@ def stage_roles(segment, purpose, outcome):
         check(outcome in ['plan_review_passed', 'plan_revision_required', 'specification_change_required'], 'stage_outcome_mismatch')
         return ('review_evidence',)
     if (segment, purpose) == ('deliver', 'delivery'):
-        check(outcome in ['awaiting_result_review', 'review_required'], 'stage_outcome_mismatch')
+        check(outcome in ['awaiting_result_review', 'awaiting_feedback', 'review_required'], 'stage_outcome_mismatch')
+        if outcome == 'awaiting_feedback': return ('completed_feedback',)
         return ('delivery_result',) if outcome == 'awaiting_result_review' else ()
     raise RoleError('unsupported_ordinary_stage_use_existing_route')

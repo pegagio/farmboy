@@ -149,7 +149,7 @@ def inspect(source, selection, workspace, diagram, store, effects, expected=None
     if selection['segment']!='dispatcher':a.require(bool(selection['owner'].strip()) and bool(selection['session'].strip()),'recipient_required')
     scope=a.select(v,selection['feature'],selection['segment'],selection['purpose'],selection['candidate'],effects)
     version=native(diagram,store,workspace,'database','version',deadline=deadline)
-    a.require(version.get('contract_version')==2 and version.get('database_version')==32 and version.get('supported') is True,'unsupported_database')
+    a.require(version.get('contract_version')==2 and version.get('database_version')==33 and version.get('supported') is True,'unsupported_database')
     p=native(diagram,store,workspace,'project','show','--key',selection['project'],deadline=deadline)
     a.require(p.get('contract_version')==4 and p.get('project',{}).get('key')==selection['project'] and p['project'].get('status')=='active','project_mismatch')
     workspace=Path(workspace);a.require(workspace.is_absolute() and workspace.is_dir(),'workspace_unavailable')

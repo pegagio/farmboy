@@ -394,3 +394,59 @@ See [workflow-authorization-v1](workflow-authorization-v1.md). Native schema31/F
 Maintained `prepare-plan-review.py` and `prepare-handoff.py` accept paired `--authorization-file`/`--authorization-sha256`; supplied verified mode rechecks scope/current source/policy/native facts immediately before acquisition/terminal. Missing half or capability refuses; no fallback/copy/adoption. Existing immutable input/current accepted/output guards and contradictory-result unknown state remain. Other leaves keep their existing native interface and the selecting entry must perform the same explicit pre-effect consumer check; no native source-file argument or all-stage request broker exists. Declared native revision may advance under the exact own active run while original handoff/candidate/grants remain bound; this grants no stale epoch or foreign-owner permission.
 
 Administrative finalization is not semantic review: its current mode/readiness must exist and source permits only applicable administrative effects, with original independent actor/report/grant and existing finite native allowance preserved. A carrier/report cannot answer a host request, override an action denial, infer authenticated user review, reset unknown/applied effects or renew budgets. Current codex exec genuine parent-approval import and human response are explicitly unsupported, not future host functionality implemented by a fixture. Actual ordinary platform review still decides necessary supported actions; no extra routine human gate is invented. Source activation and any deliberate real-host proof require their own applicable adoption/authority; BGG's existing denied live tests remain denied.
+
+
+## Authorized schema33 compatibility refresh
+
+# Schema33 execution evidence source (DIAG-72)
+
+After a separately authorized matched deployment, require schema33/Feature9, `execution_evidence_contract:1` and history1 for the new entries. The complete adjacent source package supersedes older operative schema pins below for that deployment only. Historical records retain their original meaning. The currently selected live runtime is not upgraded by reading or editing source. No fallback to unattested new delivery is supported.
+
+`run-check.py --mode run` requires explicit current run/owner/session, approved check definition and finite complete input scope. It records start before argv, retains report/receipt and complete native-derived index, then records outcome. A failed check returns nonzero with its recorded failure; an unresolved start prevents another check. Inspect original operations after ambiguity; never rerun automatically. New successful delivery requires complete `execution_verification`, including every invocation/applicability and exact candidate-member receipts/index/comparison. Preserve actual historical/current role inspection and human gates.
+
+`feature run evidence show` reads one exact historical run. `feature run evidence record` appends attributable observations under exact revision/run/input/evidence digest; it grants no execution or recovery authority. Execution events require the active owner/session; observation-only later writer/preservation/inspection reports retain a distinct inspection mandate. A foreground child wait alone leaves independent capable jobs unresolved. Keep complete current stop inventories and actual dirty/external bytes; a current scan proves no past stop boundary. Legacy null evidence remains explicit unknown.
+
+`feature integration history` returns all bounded attempts in one native snapshot at their original inputs, including no-handoff rows and explicit nulls. New observations cannot erase applied/unknown effects. `prepare-recovery.py --mode inspect` composes existing native routes and attributable retained physical evidence; its output never admits, dispatches, clears holds or renews an allowance. Any later action requires separately selected current ordinary guards and actual authority.
+
+For integration, `prepare-integration.py --mode pre-effect` requires checked input evidence and the original planned completion operation. `observe-execution.py --mode target` reuses that preflight, records a native pre-write boundary, then invokes the exact separately authorized guard once. It records applied or unknown result; after any existing boundary, inspect/reconcile rather than run Git again. Complete/reconcile verifies the original native target observations as well as ordinary roles, checks and current target. An exact accepted delivery producer can supply fully reverified scoped passes; any check started in the integration run takes priority. Exact human instruction/candidate approval is unchanged.
+
+The manual `writer` observer records only actual foreground start/wait and unresolved independent job coverage. `preserve` records a current inventory bound to an existing reachable checkpoint/ref, including declared ignored/external content; it does not archive dirty content. These entries create no supervisor or new ownership service. Launcher observations have the same foreground limitation and stop on uncertain native observation publication.
+
+Use [execution-evidence-v1](../../../../docs/architecture/contracts/execution-evidence-v1.md) and [cutover](../../../../docs/deployment/execution-evidence-cutover.md). Deploy native, launcher, full adapter and project-client copies together only under separate authorization. Never migrate/install to qualify a pending candidate or silently refresh historical worktrees.
+
+## Optional post-launch claim-loss capability
+
+Feature9 `claim_loss_contract:1` is additive to schema33. New matched launcher and
+CLI builds use a same-binary deterministic prelude for supported ordinary initial
+claim, unapproved specification-request flowback, planning and delivery. Before
+success, only compiled consumer preparation, fixed native CLI and safe fixed Git
+builtins execute and are awaited. No interpreter, project helper/import, provider,
+hook or setup/work entry executes. Filtered/submodule or uncertain inspection
+routes refuse. No new service setting, reviewer role or semantic assessor is added.
+
+Conditional approvals or changed roles require an actual prior caller Assessment
+bound to the exact selection/approval/roles (`--admission-assessment-file` for an
+ordinary run-once invocation). The report is attributed, not authentication of its
+semantic truth. Missing evidence stops before acquisition/provider. Existing
+human/host permissions, denials, holds, controls and budgets remain binding.
+
+After successful admission the child verifies and reuses its current authority;
+never acquire a second time. Initial claim still needs exact link before drafting.
+The optional manual `prepare-admission.py` inspect/admit client delegates to the
+same compiled preparer, submits at most one mutation and inspects the receipt. It
+cannot supply the launcher's fresh closed-path process/effect proof. Existing
+manual helper modes stay unchanged; a refused new mode has no generic fallback.
+
+Only the parent that actually observed the closed losing execution may combine a
+durable exact native refusal with current winner, executable/profile and full
+wait evidence into a fresh internal continuation decision. Stdout, zero exit,
+absent receipts, clean trees and restored JSON are insufficient. Wait the existing
+interval, recheck that same winner and ordinary same-store exclusions, then fresh
+discovery with the losing feature excluded for that immediate pass. Any unknown
+owner/effect, changed winner, persistence/capture/publication failure or admitted
+child failure stops. History and ordinary reconciliation remain intact.
+
+Source availability deploys nothing. Refresh installed CLI/launcher together only
+after separately authorized integration/deployment; historical saved clients need
+explicit compatibility checks. Old clients retain old conservative behavior and
+cannot claim this proof. No DIAG40 retry/quarantine or DIAG65 supervision is implied.

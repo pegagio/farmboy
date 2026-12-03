@@ -165,3 +165,26 @@ For matched source-only client use, read [checkpoint-roles-v1](references/checkp
 This source-only capability is operational only after actual matched adoption and caller selection; it changes no installed tool, native schema, human mandate or platform permission. Read [the maintained contract](references/workflow-authorization-v1.md). When `--authorization-file` is selected, preserve its exact digest and current declaration/policy/native bindings before acquisition, scoped Git effects and terminal recording. Invoke adjacent `prepare-authorization.py` with the documented private selection/effect interface; after initial workspace link use the actual associated workspace/pointer and adopted policy. A stopped/changed/unavailable source, stale or unadopted policy, missing scope or unknown/denied effect stops affected work, not a new operation label or silent legacy fallback. This check is consumer-owned and read-only, including no bytecode-cache writes; native/core does not inspect policy meaning.
 
 Pass paired `--authorization-file` and `--authorization-sha256` to maintained published-review and ordinary-handoff helpers. Existing approval/current-input/owner/epoch/independence checks still apply; administrative finalization preserves original producer/verdict and does not require a new semantic review. For other guarded native leaves and scoped Git commands, perform the explicit pre-effect consumer check without changing their native interface. Never turn a source/report/digest into authenticated human consent or a host approval answer. Current CLI parent-approval import/human-response capability is unsupported. Actual tool review remains authoritative; use it where genuinely supported, surface unavailable capability truthfully and do not invent another routine whole-feature gate already covered by actual delegation. Preserve known denial/effect references and inspect unknown effects, with no retry/budget reset. New transport selects no live/model/credential call, service, installation, security setting, integration or push.
+
+
+## Authorized schema33 compatibility refresh
+
+The adjacent complete adapter scripts now match the separately deployed Diagram schema33/Feature9 execution-evidence package. Read the schema33 section in references/native-protocol.md before any effects. This compatibility refresh supersedes older operative schema pins for this checkout only; preserve historical guidance and all project-specific workflow bodies. It grants no workflow launch, recovery, approval, integration, automation or settings change.
+
+## Matched compiled admission (claim-loss v1)
+
+A matched launcher may already have admitted the exact selected ordinary claim/run
+through its deterministic compiled prelude. Inspect current native owner/session,
+claim/run/epoch, original inputs and actual physical/artifact/approval applicability;
+reuse that authority once. Do not execute an admission helper or acquire again.
+An initial claim still permits preparation only: truthful link before drafting.
+All original stage permissions, hooks, human endpoints and runtime guards apply.
+
+The optional `scripts/prepare-admission.py --mode inspect|admit` manual client
+accepts bounded selection/actual-caller assessment transport and delegates to the
+matched compiled preparer. It is not called by the losing prelude. Inspect is
+read-only; admit submits the canonical guarded request once and inspects its exact
+receipt. No fallback after refusal. Keep established manual helper modes intact.
+A manual/native `claim_lost` receipt is coordination evidence, never sufficient
+physical no-work proof or permission for a helper/model to continue polling.
+See the native protocol and `docs/architecture/contracts/post-launch-claim-loss-v1.md`.
