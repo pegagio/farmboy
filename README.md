@@ -16,6 +16,8 @@ Phase two introduces Diagram's queue and canonical lifecycle under human directi
 
 ## Workflow entry points
 
+Running a feature yourself in Codex? See the [Farmboy quick reference](docs/farmboy-quick-reference.md) for copyable prompts, review gates, and Git integration without Diagram.
+
 The local workflows preserve human approval between segments. Source availability does not establish delivery acceptance or authorize the next workflow.
 
 - **Prepare specification**: `$farmboy-prepare-specification` saves a draft and clarification/review handoff; see the [guide](docs/prepare-specification.md).
